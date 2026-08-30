@@ -51,6 +51,14 @@ body.night-mode .daily-dhikr-banner { background:#000; border:1px solid #333; }
 .fav-btn.active { color:#f5a623; }
 .empty-favorites { text-align:center; color:var(--text-muted); font-size:1rem; padding:3rem 1rem; line-height:2; }
 
+.names-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:1rem; }
+.name-card { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:1.1rem .75rem; text-align:center; transition:all .3s ease; }
+.name-card:hover { border-color:var(--text-secondary); box-shadow:0 4px 12px rgba(0,0,0,.06); transform:translateY(-2px); }
+.name-number { font-size:.7rem; color:var(--text-muted); margin-bottom:.4rem; }
+.name-arabic { font-size:1.3rem; font-weight:700; margin-bottom:.4rem; }
+.name-meaning { font-size:.78rem; color:var(--text-secondary); line-height:1.6; }
+body.night-mode .name-card { background:#141414; border-color:#333; }
+
 .night-toggle { position:fixed; bottom:1.5rem; left:1.5rem; width:56px; height:56px; border-radius:50%; background:var(--bg-dark); color:#fff; border:2px solid #fff; font-size:1.5rem; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 15px rgba(0,0,0,.3); transition:all .3s ease; z-index:200; }
 .night-toggle:hover { transform:scale(1.1); }
 body.night-mode { --bg-primary:#0a0a0a; --bg-secondary:#111; --bg-card:#1a1a1a; --text-primary:#f0f0f0; --text-secondary:#aaa; --text-muted:#666; --border:#333; --border-dark:#555; --accent:#fff; }
@@ -84,6 +92,8 @@ body.night-mode .tab-btn.active { background:var(--bg-primary); }
 <button class="tab-btn" onclick="showTab('sleep')">😴 النوم</button>
 <button class="tab-btn" onclick="showTab('prayer')">🕌 الصلاة</button>
 <button class="tab-btn" onclick="showTab('daily')">📅 يومية</button>
+<button class="tab-btn" onclick="showTab('occasions')">🧭 مناسبات</button>
+<button class="tab-btn" onclick="showTab('names')">✨ أسماء الله</button>
 <button class="tab-btn" onclick="showTab('favorites')">⭐ المفضلة</button>
 </div>
 </nav>
@@ -773,6 +783,205 @@ body.night-mode .tab-btn.active { background:var(--bg-primary); }
 </div>
 </div>
 
+<div id="occasions" class="tab-content">
+<h2 class="section-title">🧭 أذكار المناسبات</h2>
+
+<div class="athkar-card" data-id="o1">
+<div class="athkar-text">اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ</div>
+<div class="athkar-source">دعاء السفر - مسلم</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+
+<div class="athkar-card" data-id="o2">
+<div class="athkar-text">بِسْمِ اللَّهِ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ</div>
+<div class="athkar-source">دعاء الركوب (السيارة) - مسلم</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+
+<div class="athkar-card" data-id="o3">
+<div class="athkar-text">اللَّهُمَّ صَيِّبًا نَافِعًا</div>
+<div class="athkar-source">عند نزول المطر - البخاري</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+
+<div class="athkar-card" data-id="o4">
+<div class="athkar-text">سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ</div>
+<div class="athkar-source">عند سماع الرعد - موطأ مالك</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+
+<div class="athkar-card" data-id="o5">
+<div class="athkar-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا فِيهَا وَخَيْرَ مَا أُرْسِلَتْ بِهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ</div>
+<div class="athkar-source">عند هبوب الريح الشديدة - مسلم</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+
+<div class="athkar-card" data-id="o6">
+<div class="athkar-text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ</div>
+<div class="athkar-source">عند دخول الخلاء - البخاري ومسلم</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+
+<div class="athkar-card" data-id="o7">
+<div class="athkar-text">غُفْرَانَكَ</div>
+<div class="athkar-source">عند الخروج من الخلاء - أبو داود والترمذي وصححه</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+
+<div class="athkar-card" data-id="o8">
+<div class="athkar-text">الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا وَرَزَقَنِيهِ، مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ</div>
+<div class="athkar-source">عند لبس الثوب الجديد - أبو داود والترمذي وصححه</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+
+<div class="athkar-card" data-id="o9">
+<div class="athkar-text">الْحَمْدُ لِلَّهِ</div>
+<div class="athkar-source">عند العطاس - البخاري</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+
+<div class="athkar-card" data-id="o10">
+<div class="athkar-text">يَرْحَمُكَ اللَّهُ<br><span style="font-size:.9rem">(ويرد العاطس: يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ)</span></div>
+<div class="athkar-source">تشميت العاطس - البخاري</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+
+<div class="athkar-card" data-id="o11">
+<div class="athkar-text">لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ</div>
+<div class="athkar-source">عند عيادة المريض - البخاري</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+
+<div class="athkar-card" data-id="o12">
+<div class="athkar-text">إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا</div>
+<div class="athkar-source">عند المصيبة - مسلم</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+
+<div class="athkar-card" data-id="o13">
+<div class="athkar-text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ</div>
+<div class="athkar-source">عند الهم وقضاء الدين - البخاري</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+
+<div class="athkar-card" data-id="o14">
+<div class="athkar-text">اللَّهُمَّ بَارِكْ لَنَا فِي ثَمَرِنَا</div>
+<div class="athkar-source">عند رؤية باكورة الثمر - مسلم</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+
+<div class="athkar-card" data-id="o15">
+<div class="athkar-text">السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ، أَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ</div>
+<div class="athkar-source">عند دخول المقابر - مسلم</div>
+<div class="counter-box"><span class="athkar-count">مرة واحدة</span><button class="reset-btn" onclick="resetCard(this)">إعادة</button></div>
+</div>
+</div>
+
+<div id="names" class="tab-content">
+<h2 class="section-title">✨ أسماء الله الحسنى</h2>
+<div class="names-grid">
+<div class="name-card"><div class="name-number">1</div><div class="name-arabic">الله</div><div class="name-meaning">الجامع لصفات الألوهية</div></div>
+<div class="name-card"><div class="name-number">2</div><div class="name-arabic">الرَّحْمَن</div><div class="name-meaning">واسع الرحمة لجميع الخلق</div></div>
+<div class="name-card"><div class="name-number">3</div><div class="name-arabic">الرَّحِيم</div><div class="name-meaning">الرحيم بالمؤمنين خاصة</div></div>
+<div class="name-card"><div class="name-number">4</div><div class="name-arabic">الْمَلِك</div><div class="name-meaning">المالك لكل شيء المتصرف فيه</div></div>
+<div class="name-card"><div class="name-number">5</div><div class="name-arabic">الْقُدُّوس</div><div class="name-meaning">المنزّه عن كل نقص</div></div>
+<div class="name-card"><div class="name-number">6</div><div class="name-arabic">السَّلَام</div><div class="name-meaning">السالم من كل عيب</div></div>
+<div class="name-card"><div class="name-number">7</div><div class="name-arabic">الْمُؤْمِن</div><div class="name-meaning">المصدّق وعده، المؤمّن لعباده</div></div>
+<div class="name-card"><div class="name-number">8</div><div class="name-arabic">الْمُهَيْمِن</div><div class="name-meaning">الرقيب الحافظ على كل شيء</div></div>
+<div class="name-card"><div class="name-number">9</div><div class="name-arabic">الْعَزِيز</div><div class="name-meaning">الغالب الذي لا يُغلب</div></div>
+<div class="name-card"><div class="name-number">10</div><div class="name-arabic">الْجَبَّار</div><div class="name-meaning">الذي يجبر الضعيف ويقهر الجبابرة</div></div>
+<div class="name-card"><div class="name-number">11</div><div class="name-arabic">الْمُتَكَبِّر</div><div class="name-meaning">المتعالي عن صفات الخلق</div></div>
+<div class="name-card"><div class="name-number">12</div><div class="name-arabic">الْخَالِق</div><div class="name-meaning">موجد الأشياء من العدم</div></div>
+<div class="name-card"><div class="name-number">13</div><div class="name-arabic">الْبَارِئ</div><div class="name-meaning">الموجد بلا مثال سابق</div></div>
+<div class="name-card"><div class="name-number">14</div><div class="name-arabic">الْمُصَوِّر</div><div class="name-meaning">مصوّر الخلائق كما يشاء</div></div>
+<div class="name-card"><div class="name-number">15</div><div class="name-arabic">الْغَفَّار</div><div class="name-meaning">كثير المغفرة للذنوب</div></div>
+<div class="name-card"><div class="name-number">16</div><div class="name-arabic">الْقَهَّار</div><div class="name-meaning">الغالب لكل شيء</div></div>
+<div class="name-card"><div class="name-number">17</div><div class="name-arabic">الْوَهَّاب</div><div class="name-meaning">كثير العطاء بلا مقابل</div></div>
+<div class="name-card"><div class="name-number">18</div><div class="name-arabic">الرَّزَّاق</div><div class="name-meaning">مقسّم الأرزاق لجميع الخلق</div></div>
+<div class="name-card"><div class="name-number">19</div><div class="name-arabic">الْفَتَّاح</div><div class="name-meaning">فاتح أبواب الرزق والرحمة</div></div>
+<div class="name-card"><div class="name-number">20</div><div class="name-arabic">الْعَلِيم</div><div class="name-meaning">المحيط علمه بكل شيء</div></div>
+<div class="name-card"><div class="name-number">21</div><div class="name-arabic">الْقَابِض</div><div class="name-meaning">يقبض الأرزاق والأرواح بحكمته</div></div>
+<div class="name-card"><div class="name-number">22</div><div class="name-arabic">الْبَاسِط</div><div class="name-meaning">يبسط الرزق لمن يشاء</div></div>
+<div class="name-card"><div class="name-number">23</div><div class="name-arabic">الْخَافِض</div><div class="name-meaning">يخفض من يشاء بعدله</div></div>
+<div class="name-card"><div class="name-number">24</div><div class="name-arabic">الرَّافِع</div><div class="name-meaning">يرفع من يشاء بفضله</div></div>
+<div class="name-card"><div class="name-number">25</div><div class="name-arabic">الْمُعِزّ</div><div class="name-meaning">يهب العزة لمن يشاء</div></div>
+<div class="name-card"><div class="name-number">26</div><div class="name-arabic">الْمُذِلّ</div><div class="name-meaning">يذل من يشاء بحكمته</div></div>
+<div class="name-card"><div class="name-number">27</div><div class="name-arabic">السَّمِيع</div><div class="name-meaning">يسمع كل شيء ولو خفي</div></div>
+<div class="name-card"><div class="name-number">28</div><div class="name-arabic">الْبَصِير</div><div class="name-meaning">يبصر كل شيء ولو دقّ</div></div>
+<div class="name-card"><div class="name-number">29</div><div class="name-arabic">الْحَكَم</div><div class="name-meaning">الحاكم الفاصل بين الخلق</div></div>
+<div class="name-card"><div class="name-number">30</div><div class="name-arabic">الْعَدْل</div><div class="name-meaning">المنزّه عن الجور</div></div>
+<div class="name-card"><div class="name-number">31</div><div class="name-arabic">اللَّطِيف</div><div class="name-meaning">الرفيق بعباده العليم بدقائق الأمور</div></div>
+<div class="name-card"><div class="name-number">32</div><div class="name-arabic">الْخَبِير</div><div class="name-meaning">العالم ببواطن الأمور</div></div>
+<div class="name-card"><div class="name-number">33</div><div class="name-arabic">الْحَلِيم</div><div class="name-meaning">يمهل ولا يعجل بالعقوبة</div></div>
+<div class="name-card"><div class="name-number">34</div><div class="name-arabic">الْعَظِيم</div><div class="name-meaning">العظيم في ذاته وصفاته</div></div>
+<div class="name-card"><div class="name-number">35</div><div class="name-arabic">الْغَفُور</div><div class="name-meaning">الساتر للذنوب الغافر لها</div></div>
+<div class="name-card"><div class="name-number">36</div><div class="name-arabic">الشَّكُور</div><div class="name-meaning">يجزي على القليل بالكثير</div></div>
+<div class="name-card"><div class="name-number">37</div><div class="name-arabic">الْعَلِيّ</div><div class="name-meaning">المتعالي فوق خلقه</div></div>
+<div class="name-card"><div class="name-number">38</div><div class="name-arabic">الْكَبِير</div><div class="name-meaning">الأعظم من كل شيء</div></div>
+<div class="name-card"><div class="name-number">39</div><div class="name-arabic">الْحَفِيظ</div><div class="name-meaning">الحافظ لكل شيء من الزوال</div></div>
+<div class="name-card"><div class="name-number">40</div><div class="name-arabic">الْمُقِيت</div><div class="name-meaning">الذي يعطي الأقوات ويحفظها</div></div>
+<div class="name-card"><div class="name-number">41</div><div class="name-arabic">الْحَسِيب</div><div class="name-meaning">الكافي عباده، المحاسب لهم</div></div>
+<div class="name-card"><div class="name-number">42</div><div class="name-arabic">الْجَلِيل</div><div class="name-meaning">صاحب الجلال والعظمة</div></div>
+<div class="name-card"><div class="name-number">43</div><div class="name-arabic">الْكَرِيم</div><div class="name-meaning">كثير الخير والعطاء</div></div>
+<div class="name-card"><div class="name-number">44</div><div class="name-arabic">الرَّقِيب</div><div class="name-meaning">المطّلع على كل شيء</div></div>
+<div class="name-card"><div class="name-number">45</div><div class="name-arabic">الْمُجِيب</div><div class="name-meaning">يجيب دعاء من دعاه</div></div>
+<div class="name-card"><div class="name-number">46</div><div class="name-arabic">الْوَاسِع</div><div class="name-meaning">واسع الرحمة والعلم والفضل</div></div>
+<div class="name-card"><div class="name-number">47</div><div class="name-arabic">الْحَكِيم</div><div class="name-meaning">صاحب الحكمة في خلقه وأمره</div></div>
+<div class="name-card"><div class="name-number">48</div><div class="name-arabic">الْوَدُود</div><div class="name-meaning">المحب لأوليائه المحبوب لديهم</div></div>
+<div class="name-card"><div class="name-number">49</div><div class="name-arabic">الْمَجِيد</div><div class="name-meaning">العظيم الكريم الواسع الفضل</div></div>
+<div class="name-card"><div class="name-number">50</div><div class="name-arabic">الْبَاعِث</div><div class="name-meaning">يبعث الخلق يوم القيامة</div></div>
+<div class="name-card"><div class="name-number">51</div><div class="name-arabic">الشَّهِيد</div><div class="name-meaning">الحاضر المطّلع على كل شيء</div></div>
+<div class="name-card"><div class="name-number">52</div><div class="name-arabic">الْحَقّ</div><div class="name-meaning">الثابت وجوده حقًا</div></div>
+<div class="name-card"><div class="name-number">53</div><div class="name-arabic">الْوَكِيل</div><div class="name-meaning">الكافي لمن توكل عليه</div></div>
+<div class="name-card"><div class="name-number">54</div><div class="name-arabic">الْقَوِيّ</div><div class="name-meaning">كامل القوة والقدرة</div></div>
+<div class="name-card"><div class="name-number">55</div><div class="name-arabic">الْمَتِين</div><div class="name-meaning">شديد القوة الذي لا يلحقه ضعف</div></div>
+<div class="name-card"><div class="name-number">56</div><div class="name-arabic">الْوَلِيّ</div><div class="name-meaning">ناصر المؤمنين ومتولي أمورهم</div></div>
+<div class="name-card"><div class="name-number">57</div><div class="name-arabic">الْحَمِيد</div><div class="name-meaning">المستحق للحمد على كل حال</div></div>
+<div class="name-card"><div class="name-number">58</div><div class="name-arabic">الْمُحْصِي</div><div class="name-meaning">أحاط علمه بعدد كل شيء</div></div>
+<div class="name-card"><div class="name-number">59</div><div class="name-arabic">الْمُبْدِئ</div><div class="name-meaning">الذي أنشأ الخلق ابتداءً</div></div>
+<div class="name-card"><div class="name-number">60</div><div class="name-arabic">الْمُعِيد</div><div class="name-meaning">يعيد الخلق بعد الموت</div></div>
+<div class="name-card"><div class="name-number">61</div><div class="name-arabic">الْمُحْيِي</div><div class="name-meaning">يهب الحياة لمن يشاء</div></div>
+<div class="name-card"><div class="name-number">62</div><div class="name-arabic">الْمُمِيت</div><div class="name-meaning">يقدّر الموت على خلقه</div></div>
+<div class="name-card"><div class="name-number">63</div><div class="name-arabic">الْحَيّ</div><div class="name-meaning">الحياة الكاملة الدائمة</div></div>
+<div class="name-card"><div class="name-number">64</div><div class="name-arabic">الْقَيُّوم</div><div class="name-meaning">القائم بنفسه المقيم لغيره</div></div>
+<div class="name-card"><div class="name-number">65</div><div class="name-arabic">الْوَاجِد</div><div class="name-meaning">الغني الذي لا يفتقر</div></div>
+<div class="name-card"><div class="name-number">66</div><div class="name-arabic">الْمَاجِد</div><div class="name-meaning">واسع الكرم والمجد</div></div>
+<div class="name-card"><div class="name-number">67</div><div class="name-arabic">الْوَاحِد</div><div class="name-meaning">المتفرد بذاته وصفاته</div></div>
+<div class="name-card"><div class="name-number">68</div><div class="name-arabic">الْأَحَد</div><div class="name-meaning">الفرد الذي لا شريك له</div></div>
+<div class="name-card"><div class="name-number">69</div><div class="name-arabic">الصَّمَد</div><div class="name-meaning">الذي يُقصد في الحوائج</div></div>
+<div class="name-card"><div class="name-number">70</div><div class="name-arabic">الْقَادِر</div><div class="name-meaning">صاحب القدرة الكاملة</div></div>
+<div class="name-card"><div class="name-number">71</div><div class="name-arabic">الْمُقْتَدِر</div><div class="name-meaning">كامل القدرة على كل شيء</div></div>
+<div class="name-card"><div class="name-number">72</div><div class="name-arabic">الْمُقَدِّم</div><div class="name-meaning">يقدّم من يشاء بحكمته</div></div>
+<div class="name-card"><div class="name-number">73</div><div class="name-arabic">الْمُؤَخِّر</div><div class="name-meaning">يؤخّر من يشاء بحكمته</div></div>
+<div class="name-card"><div class="name-number">74</div><div class="name-arabic">الْأَوَّل</div><div class="name-meaning">ليس قبله شيء</div></div>
+<div class="name-card"><div class="name-number">75</div><div class="name-arabic">الْآخِر</div><div class="name-meaning">ليس بعده شيء</div></div>
+<div class="name-card"><div class="name-number">76</div><div class="name-arabic">الظَّاهِر</div><div class="name-meaning">الظاهر بالأدلة على وجوده</div></div>
+<div class="name-card"><div class="name-number">77</div><div class="name-arabic">الْبَاطِن</div><div class="name-meaning">المحتجب عن إدراك الأبصار</div></div>
+<div class="name-card"><div class="name-number">78</div><div class="name-arabic">الْوَالِي</div><div class="name-meaning">المتولي لتدبير خلقه</div></div>
+<div class="name-card"><div class="name-number">79</div><div class="name-arabic">الْمُتَعَالِي</div><div class="name-meaning">المنزّه عن صفات الخلق</div></div>
+<div class="name-card"><div class="name-number">80</div><div class="name-arabic">الْبَرّ</div><div class="name-meaning">المحسن إلى خلقه</div></div>
+<div class="name-card"><div class="name-number">81</div><div class="name-arabic">التَّوَّاب</div><div class="name-meaning">يقبل توبة عباده كثيرًا</div></div>
+<div class="name-card"><div class="name-number">82</div><div class="name-arabic">الْمُنْتَقِم</div><div class="name-meaning">يعاقب أهل العناد بعدله</div></div>
+<div class="name-card"><div class="name-number">83</div><div class="name-arabic">الْعَفُوّ</div><div class="name-meaning">يمحو السيئات ويعفو عنها</div></div>
+<div class="name-card"><div class="name-number">84</div><div class="name-arabic">الرَّؤُوف</div><div class="name-meaning">شديد الرحمة بعباده</div></div>
+<div class="name-card"><div class="name-number">85</div><div class="name-arabic">مَالِكُ الْمُلْك</div><div class="name-meaning">يتصرف في الملك كله كيف يشاء</div></div>
+<div class="name-card"><div class="name-number">86</div><div class="name-arabic">ذُو الْجَلَالِ وَالْإِكْرَام</div><div class="name-meaning">صاحب العظمة والكرم</div></div>
+<div class="name-card"><div class="name-number">87</div><div class="name-arabic">الْمُقْسِط</div><div class="name-meaning">العادل في حكمه</div></div>
+<div class="name-card"><div class="name-number">88</div><div class="name-arabic">الْجَامِع</div><div class="name-meaning">يجمع الخلق ليوم لا ريب فيه</div></div>
+<div class="name-card"><div class="name-number">89</div><div class="name-arabic">الْغَنِيّ</div><div class="name-meaning">الغني عن كل ما سواه</div></div>
+<div class="name-card"><div class="name-number">90</div><div class="name-arabic">الْمُغْنِي</div><div class="name-meaning">يغني من يشاء من عباده</div></div>
+<div class="name-card"><div class="name-number">91</div><div class="name-arabic">الْمَانِع</div><div class="name-meaning">يمنع ما يشاء بحكمته</div></div>
+<div class="name-card"><div class="name-number">92</div><div class="name-arabic">الضَّار</div><div class="name-meaning">يقدّر الضر بحكمته</div></div>
+<div class="name-card"><div class="name-number">93</div><div class="name-arabic">النَّافِع</div><div class="name-meaning">يقدّر النفع لمن يشاء</div></div>
+<div class="name-card"><div class="name-number">94</div><div class="name-arabic">النُّور</div><div class="name-meaning">منوّر السماوات والأرض</div></div>
+<div class="name-card"><div class="name-number">95</div><div class="name-arabic">الْهَادِي</div><div class="name-meaning">يهدي من يشاء إلى صراطه</div></div>
+<div class="name-card"><div class="name-number">96</div><div class="name-arabic">الْبَدِيع</div><div class="name-meaning">مبدع الخلق على غير مثال</div></div>
+<div class="name-card"><div class="name-number">97</div><div class="name-arabic">الْبَاقِي</div><div class="name-meaning">الدائم الذي لا يفنى</div></div>
+<div class="name-card"><div class="name-number">98</div><div class="name-arabic">الْوَارِث</div><div class="name-meaning">الباقي بعد فناء خلقه</div></div>
+<div class="name-card"><div class="name-number">99</div><div class="name-arabic">الصَّبُور</div><div class="name-meaning">لا يعاجل العصاة بالعقوبة</div></div>
+</div>
+</div>
+
 <div id="favorites" class="tab-content">
 <h2 class="section-title">⭐ الأذكار المفضلة</h2>
 <p class="empty-favorites">لم تقم بإضافة أي أذكار إلى المفضلة بعد. اضغط على ☆ أعلى أي ذكر لإضافته هنا.</p>
@@ -845,7 +1054,7 @@ function updateProgress() {
 var favorites = new Set();
 
 function initFavButtons() {
-  document.querySelectorAll('#morning .athkar-card, #evening .athkar-card, #sleep .athkar-card, #prayer .athkar-card, #daily .athkar-card').forEach(function(card) {
+  document.querySelectorAll('#morning .athkar-card, #evening .athkar-card, #sleep .athkar-card, #prayer .athkar-card, #daily .athkar-card, #occasions .athkar-card').forEach(function(card) {
     var btn = document.createElement('button');
     btn.className = 'fav-btn';
     btn.textContent = '☆';
@@ -890,7 +1099,7 @@ function renderFavoritesTab() {
   }
   container.innerHTML = heading;
   favorites.forEach(function(id) {
-    var original = document.querySelector('#morning .athkar-card[data-id="' + id + '"], #evening .athkar-card[data-id="' + id + '"], #sleep .athkar-card[data-id="' + id + '"], #prayer .athkar-card[data-id="' + id + '"], #daily .athkar-card[data-id="' + id + '"]');
+    var original = document.querySelector('#morning .athkar-card[data-id="' + id + '"], #evening .athkar-card[data-id="' + id + '"], #sleep .athkar-card[data-id="' + id + '"], #prayer .athkar-card[data-id="' + id + '"], #daily .athkar-card[data-id="' + id + '"], #occasions .athkar-card[data-id="' + id + '"]');
     if (original) {
       var clone = original.cloneNode(true);
       container.appendChild(clone);
@@ -902,7 +1111,7 @@ function renderFavoritesTab() {
 var allAthkar = [];
 
 function initDailyDhikr() {
-  allAthkar = Array.from(document.querySelectorAll('#morning .athkar-card, #evening .athkar-card, #sleep .athkar-card, #prayer .athkar-card, #daily .athkar-card')).map(function(c) {
+  allAthkar = Array.from(document.querySelectorAll('#morning .athkar-card, #evening .athkar-card, #sleep .athkar-card, #prayer .athkar-card, #daily .athkar-card, #occasions .athkar-card')).map(function(c) {
     return {
       text: c.querySelector('.athkar-text').innerHTML,
       source: c.querySelector('.athkar-source').textContent
