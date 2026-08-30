@@ -144,6 +144,8 @@
             border: 1px solid var(--border);
         }
 
+        .tab-icon { font-size: 1.1rem; }
+
         /* Content */
         .content {
             padding: 20px 15px 100px;
@@ -185,6 +187,20 @@
             overflow: hidden;
         }
 
+        .dhikr-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-gold), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .dhikr-card:hover::before { opacity: 1; }
+
         .dhikr-card:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
@@ -205,6 +221,7 @@
             color: var(--text-tertiary);
             font-size: 0.8rem;
             margin-bottom: 20px;
+            font-weight: 400;
         }
 
         .dhikr-divider {
@@ -223,7 +240,7 @@
         }
 
         .btn {
-            padding: 10px 20px;
+            padding: 10px 18px;
             border: none;
             border-radius: 10px;
             font-family: 'Noto Sans Arabic', sans-serif;
@@ -250,8 +267,15 @@
             font-weight: 600;
             box-shadow: 0 4px 12px rgba(201, 162, 39, 0.3);
             flex-grow: 1;
-            max-width: 150px;
+            max-width: 140px;
         }
+
+        .btn-count:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(201, 162, 39, 0.4);
+        }
+
+        .btn-count:active { transform: scale(0.98); }
 
         .counter-display {
             position: absolute;
@@ -338,14 +362,22 @@
             color: var(--accent-gold);
         }
 
+        /* Hide sections */
         .section { display: none; }
         .section.active { display: block; animation: fadeIn 0.4s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .header h1 { font-size: 1.6rem; }
+            .tab { padding: 10px 12px; font-size: 0.8rem; }
+        }
 
         /* Scrollbar styling */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: var(--bg-dark); }
         ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
     </style>
 </head>
 <body>
@@ -360,20 +392,34 @@
 
     <div class="tabs-container">
         <div class="tabs">
-            <button class="tab active" onclick="showSection('morning', this)"><span>☀️</span> الصباح</button>
-            <button class="tab" onclick="showSection('evening', this)"><span>🌙</span> المساء</button>
-            <button class="tab" onclick="showSection('sleep', this)"><span>😴</span> النوم</button>
-            <button class="tab" onclick="showSection('prayer', this)"><span>🕌</span> الصلاة</button>
-            <button class="tab" onclick="showSection('tasbih-free', this)"><span>📿</span> مسبحة</button>
+            <button class="tab active" onclick="showSection('morning', this)">
+                <span class="tab-icon">☀️</span> الصباح
+            </button>
+            <button class="tab" onclick="showSection('evening', this)">
+                <span class="tab-icon">🌙</span> المساء
+            </button>
+            <button class="tab" onclick="showSection('sleep', this)">
+                <span class="tab-icon">😴</span> النوم
+            </button>
+            <button class="tab" onclick="showSection('prayer', this)">
+                <span class="tab-icon">🕌</span> الصلاة
+            </button>
+            <button class="tab" onclick="showSection('tasbih-free', this)">
+                <span class="tab-icon">📿</span> مسبحة
+            </button>
         </div>
     </div>
 
     <div class="content">
+        <!-- Morning Section -->
         <div id="morning" class="section active">
             <h2 class="section-title">أذكار الصباح</h2>
+
             <div class="dhikr-card" data-id="m1" data-count="0" data-max="1">
                 <span class="counter-display">0 / 1</span>
-                <div class="dhikr-text">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ...</div>
+                <div class="dhikr-text">
+                    أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ
+                </div>
                 <div class="dhikr-source">رواه مسلم</div>
                 <div class="dhikr-divider"></div>
                 <div class="card-actions">
@@ -382,10 +428,69 @@
                     <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
                 </div>
             </div>
-            <div class="dhikr-card" data-id="m2" data-count="0" data-max="3">
+
+            <div class="dhikr-card" data-id="m2" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ
+                </div>
+                <div class="dhikr-source">الترمذي وصححه</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="m3" data-count="0" data-max="3">
                 <span class="counter-display">0 / 3</span>
-                <div class="dhikr-text">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ</div>
+                <div class="dhikr-text">
+                    بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ
+                </div>
                 <div class="dhikr-source">رواه الترمذي وابن ماجه</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">تسبيح</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="m4" data-count="0" data-max="3">
+                <span class="counter-display">0 / 3</span>
+                <div class="dhikr-text">
+                    رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا
+                </div>
+                <div class="dhikr-source">رواه الترمذي وابن ماجه</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">تسبيح</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="m5" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا
+                </div>
+                <div class="dhikr-source">رواه ابن ماجه وصححه الألباني</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="m6" data-count="0" data-max="100">
+                <span class="counter-display">0 / 100</span>
+                <div class="dhikr-text">
+                    سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ
+                </div>
+                <div class="dhikr-source">رواه مسلم</div>
                 <div class="dhikr-divider"></div>
                 <div class="card-actions">
                     <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
@@ -395,11 +500,15 @@
             </div>
         </div>
 
+        <!-- Evening Section -->
         <div id="evening" class="section">
             <h2 class="section-title">أذكار المساء</h2>
+
             <div class="dhikr-card" data-id="e1" data-count="0" data-max="1">
                 <span class="counter-display">0 / 1</span>
-                <div class="dhikr-text">أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ...</div>
+                <div class="dhikr-text">
+                    أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ
+                </div>
                 <div class="dhikr-source">رواه مسلم</div>
                 <div class="dhikr-divider"></div>
                 <div class="card-actions">
@@ -408,29 +517,41 @@
                     <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
                 </div>
             </div>
-        </div>
 
-        <div id="sleep" class="section">
-            <h2 class="section-title">أذكار النوم</h2>
-            <div class="dhikr-card" data-id="s1" data-count="0" data-max="33">
-                <span class="counter-display">0 / 33</span>
-                <div class="dhikr-text">سُبْحَانَ اللَّهِ</div>
-                <div class="dhikr-source">33 مرة</div>
+            <div class="dhikr-card" data-id="e2" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ
+                </div>
+                <div class="dhikr-source">الترمذي وصححه</div>
                 <div class="dhikr-divider"></div>
                 <div class="card-actions">
                     <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
                     <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
-                    <button class="btn btn-count" onclick="incrementCard(this)">سبّح</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
                 </div>
             </div>
-        </div>
 
-        <div id="prayer" class="section">
-            <h2 class="section-title">أذكار الصلاة</h2>
-            <div class="dhikr-card" data-id="p1" data-count="0" data-max="1">
+            <div class="dhikr-card" data-id="e3" data-count="0" data-max="3">
+                <span class="counter-display">0 / 3</span>
+                <div class="dhikr-text">
+                    أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ
+                </div>
+                <div class="dhikr-source">البقرة: 255</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">تسبيح</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="e4" data-count="0" data-max="1">
                 <span class="counter-display">0 / 1</span>
-                <div class="dhikr-text">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَىٰ جَدُّكَ، وَلَا إِلَٰهَ غَيْرُكَ</div>
-                <div class="dhikr-source">رواه مسلم والنسائي</div>
+                <div class="dhikr-text">
+                    اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ
+                </div>
+                <div class="dhikr-source">رواه أبو داود</div>
                 <div class="dhikr-divider"></div>
                 <div class="card-actions">
                     <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
@@ -440,6 +561,171 @@
             </div>
         </div>
 
+        <!-- Sleep Section -->
+        <div id="sleep" class="section">
+            <h2 class="section-title">أذكار النوم</h2>
+
+            <div class="dhikr-card" data-id="s1" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا
+                </div>
+                <div class="dhikr-source">رواه البخاري</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="s2" data-count="0" data-max="3">
+                <span class="counter-display">0 / 3</span>
+                <div class="dhikr-text">
+                    بِسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا
+                </div>
+                <div class="dhikr-source">رواه البخاري</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">تسبيح</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="s3" data-count="0" data-max="33">
+                <span class="counter-display">0 / 33</span>
+                <div class="dhikr-text">
+                    سُبْحَانَ اللَّهِ
+                </div>
+                <div class="dhikr-source">33 مرة</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">33 مرة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="s4" data-count="0" data-max="33">
+                <span class="counter-display">0 / 33</span>
+                <div class="dhikr-text">
+                    الْحَمْدُ لِلَّهِ
+                </div>
+                <div class="dhikr-source">33 مرة</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">33 مرة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="s5" data-count="0" data-max="34">
+                <span class="counter-display">0 / 34</span>
+                <div class="dhikr-text">
+                    اللَّهُ أَكْبَرُ
+                </div>
+                <div class="dhikr-source">34 مرة</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">34 مرة</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prayer Section -->
+        <div id="prayer" class="section">
+            <h2 class="section-title">أذكار الصلاة</h2>
+
+            <div class="dhikr-card" data-id="p1" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    اللَّهُ أَكْبَرُ
+                </div>
+                <div class="dhikr-source">تكبيرة الإحرام</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="p2" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَىٰ جَدُّكَ، وَلَا إِلَٰهَ غَيْرُكَ
+                </div>
+                <div class="dhikr-source">رواه مسلم والنسائي</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="p3" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ
+                </div>
+                <div class="dhikr-source">البقرة: 255</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="p4" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ
+                </div>
+                <div class="dhikr-source">رواه البخاري ومسلم</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="p5" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ
+                </div>
+                <div class="dhikr-source">التسليمة الأولى</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="p6" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ
+                </div>
+                <div class="dhikr-source">التسليمة الثانية</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Digital Tasbih Section -->
         <div id="tasbih-free" class="section">
             <h2 class="section-title">المسبحة الإلكترونية</h2>
             <div class="counter-big-container">
@@ -452,6 +738,7 @@
         </div>
     </div>
 
+    <!-- Progress Ring -->
     <div class="progress-ring">
         <svg width="50" height="50" viewBox="0 0 50 50">
             <circle class="progress-ring-bg" cx="25" cy="25" r="20"></circle>
@@ -480,11 +767,18 @@
             updateProgress();
         }
 
+        // Tab switching
         function showSection(sectionId, tabElement) {
-            document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
             document.getElementById(sectionId).classList.add('active');
-            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
             tabElement.classList.add('active');
+
             updateProgress();
         }
 
@@ -492,6 +786,7 @@
             if ('vibrate' in navigator) navigator.vibrate(duration);
         }
 
+        // Increment counter
         function incrementCard(button) {
             const card = button.closest('.dhikr-card');
             let count = parseInt(card.dataset.count);
@@ -510,6 +805,7 @@
             updateProgress();
         }
 
+        // Reset counter
         function resetCard(button) {
             const card = button.closest('.dhikr-card');
             const id = card.dataset.id;
@@ -519,6 +815,7 @@
             updateProgress();
         }
 
+        // Update card display
         function updateCardDisplay(card) {
             const count = parseInt(card.dataset.count);
             const max = parseInt(card.dataset.max);
@@ -530,13 +827,971 @@
                 display.style.color = 'var(--success)';
                 display.style.borderColor = 'rgba(76, 175, 80, 0.3)';
                 card.style.borderColor = 'var(--accent-gold)';
+                card.style.background = 'linear-gradient(135deg, var(--bg-card), rgba(201, 162, 39, 0.1))';
             } else {
                 display.style.background = 'rgba(201, 162, 39, 0.15)';
                 display.style.color = 'var(--accent-gold)';
                 display.style.borderColor = 'rgba(201, 162, 39, 0.2)';
                 card.style.borderColor = 'var(--border)';
+                card.style.background = 'var(--bg-card)';
             }
         }
+
+        // Update overall progress
+        function updateProgress() {
+            const activeSection = document.querySelector('.section.active');
+            if (!activeSection) return;
+
+            const cards = activeSection.querySelectorAll('.dhikr-card');
+            let totalCount = 0;
+            let totalMax = 0;
+
+            cards.forEach(card => {
+                totalCount += parseInt(card.dataset.count);
+                totalMax += parseInt(card.dataset.max);
+            });
+
+            const percentage = totalMax > 0 ? Math.round((totalCount / totalMax) * 100) : 0;
+
+            const circle = document.getElementById('progressCircle');
+            const circumference = 2 * Math.PI * 20;
+            const offset = circumference - (percentage / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+
+            document.getElementById('progressText').textContent = percentage + '%';
+        }
+
+        /* Free Tasbih */
+        function incrementFreeCounter() {
+            const display = document.getElementById('freeCounter');
+            let current = parseInt(display.textContent);
+            current++;
+            display.textContent = current;
+            localStorage.setItem('free_counter', current);
+            triggerVibration(30);
+        }
+
+        function resetFreeCounter() {
+            document.getElementById('freeCounter').textContent = '0';
+            localStorage.setItem('free_counter', 0);
+        }
+
+        /* Copy & Utilities */
+        function copyDhikr(button) {
+            const text = button.closest('.dhikr-card').querySelector('.dhikr-text').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast');
+                toast.style.opacity = '1';
+                setTimeout(() => toast.style.opacity = '0', 2000);
+            });
+        }
+
+        function changeFontSize(delta) {
+            fontSizePx = Math.max(0.9, Math.min(1.8, fontSizePx + delta * 0.1));
+            document.documentElement.style.setProperty('--dhikr-font-size', fontSizePx + 'rem');
+        }
+
+        window.onload = loadSavedData;
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حصن المسلم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0d0d0d;
+            --bg-card: #1a1a1a;
+            --bg-card-hover: #222222;
+            --accent-gold: #c9a227;
+            --accent-gold-light: #e8c84a;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a0a0a0;
+            --text-tertiary: #666666;
+            --border: #2a2a2a;
+            --success: #4caf50;
+            --tab-active: #1a1a1a;
+            --tab-inactive: transparent;
+            --dhikr-font-size: 1.15rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 20px 20px;
+            background: linear-gradient(180deg, rgba(201, 162, 39, 0.1) 0%, transparent 100%);
+        }
+
+        .header h1 {
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header .tasbih {
+            font-size: 1.8rem;
+            animation: rotate 20s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 8px;
+            font-weight: 300;
+        }
+
+        /* Controls Panel */
+        .font-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .btn-sm:hover { color: var(--accent-gold); border-color: var(--accent-gold); }
+
+        /* Tabs */
+        .tabs-container {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-dark);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            padding: 0 10px;
+        }
+
+        .tabs {
+            display: flex;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            gap: 5px;
+            padding: 10px 0;
+        }
+
+        .tabs::-webkit-scrollbar { display: none; }
+
+        .tab {
+            flex: 1;
+            min-width: 80px;
+            padding: 12px 16px;
+            border: none;
+            background: var(--tab-inactive);
+            color: var(--text-secondary);
+            font-family: 'Noto Sans Arabic', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .tab:hover {
+            background: rgba(201, 162, 39, 0.1);
+            color: var(--text-primary);
+        }
+
+        .tab.active {
+            background: var(--tab-active);
+            color: var(--accent-gold);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+        }
+
+        .tab-icon { font-size: 1.1rem; }
+
+        /* Content */
+        .content {
+            padding: 20px 15px 100px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--text-primary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        /* Cards */
+        .dhikr-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dhikr-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-gold), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .dhikr-card:hover::before { opacity: 1; }
+
+        .dhikr-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .dhikr-text {
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: var(--dhikr-font-size);
+            line-height: 2;
+            text-align: center;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            transition: font-size 0.2s ease;
+        }
+
+        .dhikr-source {
+            text-align: center;
+            color: var(--text-tertiary);
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .dhikr-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 0 auto 20px;
+            width: 80%;
+        }
+
+        .card-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Noto Sans Arabic', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-reset, .btn-action {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-reset:hover, .btn-action:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .btn-count {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: #1a1a1a;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(201, 162, 39, 0.3);
+            flex-grow: 1;
+            max-width: 140px;
+        }
+
+        .btn-count:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(201, 162, 39, 0.4);
+        }
+
+        .btn-count:active { transform: scale(0.98); }
+
+        .counter-display {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(201, 162, 39, 0.15);
+            color: var(--accent-gold);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(201, 162, 39, 0.2);
+        }
+
+        /* Digital Tasbih UI */
+        .counter-big-container {
+            text-align: center;
+            padding: 30px 10px;
+        }
+        .counter-big-display {
+            font-size: 4rem;
+            font-family: monospace;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+        .btn-big-click {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-gold);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(201, 162, 39, 0.2);
+            transition: transform 0.1s ease;
+        }
+        .btn-big-click:active { transform: scale(0.92); }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-gold);
+            color: #1a1a1a;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 300;
+        }
+
+        /* Progress indicator */
+        .progress-ring {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            z-index: 200;
+        }
+
+        .progress-ring svg { transform: rotate(-90deg); }
+        .progress-ring-bg { fill: none; stroke: var(--border); stroke-width: 4; }
+        .progress-ring-fill {
+            fill: none;
+            stroke: var(--accent-gold);
+            stroke-width: 4;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+
+        /* Hide sections */
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .header h1 { font-size: 1.6rem; }
+            .tab { padding: 10px 12px; font-size: 0.8rem; }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>حصن المسلم <span class="tasbih">📿</span></h1>
+        <p>أذكار وأدعية من الكتاب والسنة</p>
+        <div class="font-controls">
+            <button class="btn-sm" onclick="changeFontSize(1)">خط +</button>
+            <button class="btn-sm" onclick="changeFontSize(-1)">خط -</button>
+        </div>
+    </div>
+
+    <div class="tabs-container">
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('morning', this)">
+                <span class="tab-icon">☀️</span> الصباح
+            </button>
+            <button class="tab" onclick="showSection('evening', this)">
+                <span class="tab-icon">🌙</span> المساء
+            </button>
+            <button class="tab" onclick="showSection('sleep', this)">
+                <span class="tab-icon">😴</span> النوم
+            </button>
+            <button class="tab" onclick="showSection('prayer', this)">
+                <span class="tab-icon">🕌</span> الصلاة
+            </button>
+            <button class="tab" onclick="showSection('tasbih-free', this)">
+                <span class="tab-icon">📿</span> مسبحة
+            </button>
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- Morning Section -->
+        <div id="morning" class="section active">
+            <h2 class="section-title">أذكار الصباح</h2>
+
+            <div class="dhikr-card" data-id="m1" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ
+                </div>
+                <div class="dhikr-source">رواه مسلم</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="m2" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ
+                </div>
+                <div class="dhikr-source">الترمذي وصححه</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="m3" data-count="0" data-max="3">
+                <span class="counter-display">0 / 3</span>
+                <div class="dhikr-text">
+                    بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ
+                </div>
+                <div class="dhikr-source">رواه الترمذي وابن ماجه</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">تسبيح</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="m4" data-count="0" data-max="3">
+                <span class="counter-display">0 / 3</span>
+                <div class="dhikr-text">
+                    رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا
+                </div>
+                <div class="dhikr-source">رواه الترمذي وابن ماجه</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">تسبيح</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="m5" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا
+                </div>
+                <div class="dhikr-source">رواه ابن ماجه وصححه الألباني</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="m6" data-count="0" data-max="100">
+                <span class="counter-display">0 / 100</span>
+                <div class="dhikr-text">
+                    سُبْحَانَ اللَّهِ وَبِحَمْدِهِ: عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ
+                </div>
+                <div class="dhikr-source">رواه مسلم</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">تسبيح</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evening Section -->
+        <div id="evening" class="section">
+            <h2 class="section-title">أذكار المساء</h2>
+
+            <div class="dhikr-card" data-id="e1" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ
+                </div>
+                <div class="dhikr-source">رواه مسلم</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="e2" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ
+                </div>
+                <div class="dhikr-source">الترمذي وصححه</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="e3" data-count="0" data-max="3">
+                <span class="counter-display">0 / 3</span>
+                <div class="dhikr-text">
+                    أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ
+                </div>
+                <div class="dhikr-source">البقرة: 255</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">تسبيح</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="e4" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ
+                </div>
+                <div class="dhikr-source">رواه أبو داود</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sleep Section -->
+        <div id="sleep" class="section">
+            <h2 class="section-title">أذكار النوم</h2>
+
+            <div class="dhikr-card" data-id="s1" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا
+                </div>
+                <div class="dhikr-source">رواه البخاري</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="s2" data-count="0" data-max="3">
+                <span class="counter-display">0 / 3</span>
+                <div class="dhikr-text">
+                    بِسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا
+                </div>
+                <div class="dhikr-source">رواه البخاري</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">تسبيح</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="s3" data-count="0" data-max="33">
+                <span class="counter-display">0 / 33</span>
+                <div class="dhikr-text">
+                    سُبْحَانَ اللَّهِ
+                </div>
+                <div class="dhikr-source">33 مرة</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">33 مرة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="s4" data-count="0" data-max="33">
+                <span class="counter-display">0 / 33</span>
+                <div class="dhikr-text">
+                    الْحَمْدُ لِلَّهِ
+                </div>
+                <div class="dhikr-source">33 مرة</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">33 مرة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="s5" data-count="0" data-max="34">
+                <span class="counter-display">0 / 34</span>
+                <div class="dhikr-text">
+                    اللَّهُ أَكْبَرُ
+                </div>
+                <div class="dhikr-source">34 مرة</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">34 مرة</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prayer Section -->
+        <div id="prayer" class="section">
+            <h2 class="section-title">أذكار الصلاة</h2>
+
+            <div class="dhikr-card" data-id="p1" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    اللَّهُ أَكْبَرُ
+                </div>
+                <div class="dhikr-source">تكبيرة الإحرام</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="p2" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَىٰ جَدُّكَ، وَلَا إِلَٰهَ غَيْرُكَ
+                </div>
+                <div class="dhikr-source">رواه مسلم والنسائي</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="p3" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ
+                </div>
+                <div class="dhikr-source">البقرة: 255</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="p4" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ
+                </div>
+                <div class="dhikr-source">رواه البخاري ومسلم</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="p5" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ
+                </div>
+                <div class="dhikr-source">التسليمة الأولى</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+
+            <div class="dhikr-card" data-id="p6" data-count="0" data-max="1">
+                <span class="counter-display">0 / 1</span>
+                <div class="dhikr-text">
+                    السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ
+                </div>
+                <div class="dhikr-source">التسليمة الثانية</div>
+                <div class="dhikr-divider"></div>
+                <div class="card-actions">
+                    <button class="btn btn-action" onclick="copyDhikr(this)">📋 نسخ</button>
+                    <button class="btn btn-reset" onclick="resetCard(this)">إعادة</button>
+                    <button class="btn btn-count" onclick="incrementCard(this)">مرة واحدة</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Digital Tasbih Section -->
+        <div id="tasbih-free" class="section">
+            <h2 class="section-title">المسبحة الإلكترونية</h2>
+            <div class="counter-big-container">
+                <div class="counter-big-display" id="freeCounter">0</div>
+                <button class="btn-big-click" onclick="incrementFreeCounter()">سبّح</button>
+                <div style="margin-top: 25px;">
+                    <button class="btn btn-reset" onclick="resetFreeCounter()">تصفير العداد</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Ring -->
+    <div class="progress-ring">
+        <svg width="50" height="50" viewBox="0 0 50 50">
+            <circle class="progress-ring-bg" cx="25" cy="25" r="20"></circle>
+            <circle class="progress-ring-fill" cx="25" cy="25" r="20" stroke-dasharray="125.6" stroke-dashoffset="125.6" id="progressCircle"></circle>
+        </svg>
+        <span class="progress-text" id="progressText">0%</span>
+    </div>
+
+    <div class="toast" id="toast">تم النسخ بنجاح!</div>
+
+    <script>
+        let fontSizePx = 1.15;
+
+        // Load Saved Data from LocalStorage
+        function loadSavedData() {
+            document.querySelectorAll('.dhikr-card').forEach(card => {
+                const id = card.dataset.id;
+                const savedCount = localStorage.getItem('dhikr_' + id);
+                if (savedCount !== null) {
+                    card.dataset.count = savedCount;
+                }
+                updateCardDisplay(card);
+            });
+            const freeCount = localStorage.getItem('free_counter') || 0;
+            document.getElementById('freeCounter').textContent = freeCount;
+            updateProgress();
+        }
+
+        // Tab switching
+        function showSection(sectionId, tabElement) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            tabElement.classList.add('active');
+
+            updateProgress();
+        }
+
+        function triggerVibration(duration = 40) {
+            if ('vibrate' in navigator) navigator.vibrate(duration);
+        }
+
+        // Increment counter
+        function incrementCard(button) {
+            const card = button.closest('.dhikr-card');
+            let count = parseInt(card.dataset.count);
+            const max = parseInt(card.dataset.max);
+            const id = card.dataset.id;
+
+            if (count < max) {
+                count++;
+                card.dataset.count = count;
+                localStorage.setItem('dhikr_' + id, count);
+                updateCardDisplay(card);
+                triggerVibration(40);
+
+                if (count === max) triggerVibration([80, 50, 80]);
+            }
+            updateProgress();
+        }
+
+        // Reset counter
+        function resetCard(button) {
+            const card = button.closest('.dhikr-card');
+            const id = card.dataset.id;
+            card.dataset.count = 0;
+            localStorage.setItem('dhikr_' + id, 0);
+            updateCardDisplay(card);
+            updateProgress();
+        }
+
+        // Update card display
+        function updateCardDisplay(card) {
+            const count = parseInt(card.dataset.count);
+            const max = parseInt(card.dataset.max);
+            const display = card.querySelector('.counter-display');
+            display.textContent = count + ' / ' + max;
+
+            if (count === max) {
+                display.style.background = 'rgba(76, 175, 80, 0.2)';
+                display.style.color = 'var(--success)';
+                display.style.borderColor = 'rgba(76, 175, 80, 0.3)';
+                card.style.borderColor = 'var(--accent-gold)';
+                card.style.background = 'linear-gradient(135deg, var(--bg-card), rgba(201, 162, 39, 0.1))';
+            } else {
+                display.style.background = 'rgba(201, 162, 39, 0.15)';
+                display.style.color = 'var(--accent-gold)';
+                display.style.borderColor = 'rgba(201, 162, 39, 0.2)';
+                card.style.borderColor = 'var(--border)';
+                card.style.background = 'var(--bg-card)';
+            }
+        }
+
+        // Update overall progress
+        function updateProgress() {
+            const activeSection = document.querySelector('.section.active');
+            if (!activeSection) return;
+
+            const cards = activeSection.querySelectorAll('.dhikr-card');
+            let totalCount = 0;
+            let totalMax = 0;
+
+            cards.forEach(card => {
+                totalCount += parseInt(card.dataset.count);
+                totalMax += parseInt(card.dataset.max);
+            });
+
+            const percentage = totalMax > 0 ? Math.round((totalCount / totalMax) * 100) : 0;
+
+            const circle = document.getElementById('progressCircle');
+            const circumference = 2 * Math.PI * 20;
+            const offset = circumference - (percentage / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+
+            document.getElementById('progressText').textContent = percentage + '%';
+        }
+
+        /* Free Tasbih */
+        function incrementFreeCounter() {
+            const display = document.getElementById('freeCounter');
+            let current = parseInt(display.textContent);
+            current++;
+            display.textContent = current;
+            localStorage.setItem('free_counter', current);
+            triggerVibration(30);
+        }
+
+        function resetFreeCounter() {
+            document.getElementById('freeCounter').textContent = '0';
+            localStorage.setItem('free_counter', 0);
+        }
+
+        /* Copy & Utilities */
+        function copyDhikr(button) {
+            const text = button.closest('.dhikr-card').querySelector('.dhikr-text').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast');
+                toast.style.opacity = '1';
+                setTimeout(() => toast.style.opacity = '0', 2000);
+            });
+        }
+
+        function changeFontSize(delta) {
+            fontSizePx = Math.max(0.9, Math.min(1.8, fontSizePx + delta * 0.1));
+            document.documentElement.style.setProperty('--dhikr-font-size', fontSizePx + 'rem');
+        }
+
+        window.onload = loadSavedData;
+    </script>
+</body>
+</html>
 
         function updateProgress() {
             const activeSection = document.querySelector('.section.active');
