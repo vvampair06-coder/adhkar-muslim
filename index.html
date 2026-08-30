@@ -12,6 +12,15 @@ body { font-family:'Noto Naskh Arabic','Amiri',serif; background:var(--bg-primar
 .header { background:var(--bg-dark); color:#fff; padding:2rem 1rem; text-align:center; border-bottom:3px solid var(--border-dark); }
 .header h1 { font-size:2rem; font-weight:700; letter-spacing:1px; }
 .header p { color:#aaa; font-size:.95rem; margin-top:.5rem; }
+
+.daily-dhikr-banner { max-width:800px; margin:1.5rem auto 0; background:var(--bg-dark); color:#fff; border-radius:12px; padding:1.5rem; text-align:center; margin-left:1rem; margin-right:1rem; }
+.daily-dhikr-label { font-size:.9rem; color:#aaa; margin-bottom:.75rem; font-weight:600; letter-spacing:.5px; }
+.daily-dhikr-text { font-size:1.15rem; font-weight:700; line-height:2; margin-bottom:.75rem; }
+.daily-dhikr-source { font-size:.8rem; color:#aaa; margin-bottom:1rem; }
+.daily-dhikr-btn { background:#fff; color:#000; border:none; padding:.5rem 1.4rem; border-radius:20px; font-family:inherit; font-weight:600; cursor:pointer; font-size:.9rem; transition:all .2s ease; }
+.daily-dhikr-btn:hover { opacity:.85; transform:scale(1.03); }
+body.night-mode .daily-dhikr-banner { background:#000; border:1px solid #333; }
+
 .tabs-container { background:var(--bg-secondary); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100; overflow-x:auto; }
 .tabs { display:flex; justify-content:center; gap:0; min-width:max-content; padding:0 1rem; }
 .tab-btn { background:transparent; border:none; padding:1rem 1.5rem; font-family:inherit; font-size:1rem; color:var(--text-secondary); cursor:pointer; border-bottom:3px solid transparent; transition:all .3s ease; white-space:nowrap; font-weight:600; }
@@ -22,7 +31,7 @@ body { font-family:'Noto Naskh Arabic','Amiri',serif; background:var(--bg-primar
 .tab-content.active { display:block; }
 @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
 .section-title { font-size:1.5rem; font-weight:700; text-align:center; margin-bottom:2rem; padding-bottom:.5rem; border-bottom:2px solid var(--border); }
-.athkar-card { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; margin-bottom:1.5rem; transition:all .3s ease; }
+.athkar-card { position:relative; background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; margin-bottom:1.5rem; transition:all .3s ease; }
 .athkar-card:hover { border-color:var(--text-secondary); box-shadow:0 4px 12px rgba(0,0,0,.06); }
 .athkar-card.completed { opacity:.5; background:#f0f0f0; }
 .athkar-card.completed .athkar-text { text-decoration:line-through; }
@@ -36,6 +45,12 @@ body { font-family:'Noto Naskh Arabic','Amiri',serif; background:var(--bg-primar
 .counter-btn:active { transform:scale(.95); }
 .reset-btn { background:transparent; border:1px solid var(--border); color:var(--text-muted); padding:.3rem .8rem; border-radius:4px; font-size:.8rem; cursor:pointer; font-family:inherit; }
 .reset-btn:hover { border-color:var(--text-secondary); color:var(--text-secondary); }
+
+.fav-btn { position:absolute; top:.6rem; left:.6rem; background:transparent; border:none; font-size:1.4rem; cursor:pointer; color:var(--text-muted); transition:all .2s ease; line-height:1; padding:.2rem .3rem; z-index:5; }
+.fav-btn:hover { color:#f5a623; transform:scale(1.15); }
+.fav-btn.active { color:#f5a623; }
+.empty-favorites { text-align:center; color:var(--text-muted); font-size:1rem; padding:3rem 1rem; line-height:2; }
+
 .night-toggle { position:fixed; bottom:1.5rem; left:1.5rem; width:56px; height:56px; border-radius:50%; background:var(--bg-dark); color:#fff; border:2px solid #fff; font-size:1.5rem; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 15px rgba(0,0,0,.3); transition:all .3s ease; z-index:200; }
 .night-toggle:hover { transform:scale(1.1); }
 body.night-mode { --bg-primary:#0a0a0a; --bg-secondary:#111; --bg-card:#1a1a1a; --text-primary:#f0f0f0; --text-secondary:#aaa; --text-muted:#666; --border:#333; --border-dark:#555; --accent:#fff; }
@@ -54,6 +69,14 @@ body.night-mode .tab-btn.active { background:var(--bg-primary); }
 <body>
 <div class="progress-bar" id="progressBar" style="width:0%"></div>
 <header class="header"><h1>📿 حصن المسلم</h1><p>أذكار وأدعية من الكتاب والسنة</p></header>
+
+<div class="daily-dhikr-banner">
+<div class="daily-dhikr-label">💬 ذكر اليوم</div>
+<div class="daily-dhikr-text" id="dailyDhikrText"></div>
+<div class="daily-dhikr-source" id="dailyDhikrSource"></div>
+<button class="daily-dhikr-btn" onclick="newRandomDhikr()">دعاء آخر</button>
+</div>
+
 <nav class="tabs-container">
 <div class="tabs">
 <button class="tab-btn active" onclick="showTab('morning')">☀️ الصباح</button>
@@ -61,6 +84,7 @@ body.night-mode .tab-btn.active { background:var(--bg-primary); }
 <button class="tab-btn" onclick="showTab('sleep')">😴 النوم</button>
 <button class="tab-btn" onclick="showTab('prayer')">🕌 الصلاة</button>
 <button class="tab-btn" onclick="showTab('daily')">📅 يومية</button>
+<button class="tab-btn" onclick="showTab('favorites')">⭐ المفضلة</button>
 </div>
 </nav>
 <main class="content">
@@ -749,6 +773,11 @@ body.night-mode .tab-btn.active { background:var(--bg-primary); }
 </div>
 </div>
 
+<div id="favorites" class="tab-content">
+<h2 class="section-title">⭐ الأذكار المفضلة</h2>
+<p class="empty-favorites">لم تقم بإضافة أي أذكار إلى المفضلة بعد. اضغط على ☆ أعلى أي ذكر لإضافته هنا.</p>
+</div>
+
 </main>
 
 <button class="night-toggle" onclick="toggleNightMode()" title="وضع القراءة الليلية">🌙</button>
@@ -759,6 +788,7 @@ function showTab(tabId) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById(tabId).classList.add('active');
   event.target.classList.add('active');
+  if (tabId === 'favorites') renderFavoritesTab();
   updateProgress();
 }
 
@@ -811,8 +841,94 @@ function updateProgress() {
   document.getElementById('progressBar').style.width = pct + '%';
 }
 
+/* ===== المفضلة ===== */
+var favorites = new Set();
+
+function initFavButtons() {
+  document.querySelectorAll('#morning .athkar-card, #evening .athkar-card, #sleep .athkar-card, #prayer .athkar-card, #daily .athkar-card').forEach(function(card) {
+    var btn = document.createElement('button');
+    btn.className = 'fav-btn';
+    btn.textContent = '☆';
+    btn.setAttribute('data-fav-id', card.dataset.id);
+    btn.title = 'أضف إلى المفضلة';
+    card.insertBefore(btn, card.firstChild);
+  });
+}
+
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('fav-btn')) {
+    toggleFavorite(e.target.getAttribute('data-fav-id'));
+  }
+});
+
+function toggleFavorite(id) {
+  if (favorites.has(id)) favorites.delete(id);
+  else favorites.add(id);
+  syncFavButtons();
+  renderFavoritesTab();
+}
+
+function syncFavButtons() {
+  document.querySelectorAll('.fav-btn').forEach(function(btn) {
+    var id = btn.getAttribute('data-fav-id');
+    if (favorites.has(id)) {
+      btn.textContent = '★';
+      btn.classList.add('active');
+    } else {
+      btn.textContent = '☆';
+      btn.classList.remove('active');
+    }
+  });
+}
+
+function renderFavoritesTab() {
+  var container = document.getElementById('favorites');
+  var heading = '<h2 class="section-title">⭐ الأذكار المفضلة</h2>';
+  if (favorites.size === 0) {
+    container.innerHTML = heading + '<p class="empty-favorites">لم تقم بإضافة أي أذكار إلى المفضلة بعد. اضغط على ☆ أعلى أي ذكر لإضافته هنا.</p>';
+    return;
+  }
+  container.innerHTML = heading;
+  favorites.forEach(function(id) {
+    var original = document.querySelector('#morning .athkar-card[data-id="' + id + '"], #evening .athkar-card[data-id="' + id + '"], #sleep .athkar-card[data-id="' + id + '"], #prayer .athkar-card[data-id="' + id + '"], #daily .athkar-card[data-id="' + id + '"]');
+    if (original) {
+      var clone = original.cloneNode(true);
+      container.appendChild(clone);
+    }
+  });
+}
+
+/* ===== ذكر اليوم ===== */
+var allAthkar = [];
+
+function initDailyDhikr() {
+  allAthkar = Array.from(document.querySelectorAll('#morning .athkar-card, #evening .athkar-card, #sleep .athkar-card, #prayer .athkar-card, #daily .athkar-card')).map(function(c) {
+    return {
+      text: c.querySelector('.athkar-text').innerHTML,
+      source: c.querySelector('.athkar-source').textContent
+    };
+  });
+  var today = new Date();
+  var seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+  var idx = seed % allAthkar.length;
+  showDailyDhikr(idx);
+}
+
+function showDailyDhikr(idx) {
+  var d = allAthkar[idx];
+  document.getElementById('dailyDhikrText').innerHTML = d.text;
+  document.getElementById('dailyDhikrSource').textContent = d.source;
+}
+
+function newRandomDhikr() {
+  var idx = Math.floor(Math.random() * allAthkar.length);
+  showDailyDhikr(idx);
+}
+
+initFavButtons();
+initDailyDhikr();
 updateProgress();
 </script>
 
 </body>
-</html>
+  </html>
